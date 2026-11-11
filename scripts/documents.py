@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 INDEX = ROOT / "index.html"
 
+# Mappen in src/ die geen bouwdossier zijn (Anderen = foto's voor de galerij onderaan de pagina).
+EXCLUDE = {"Anderen"}
+
 # Mappen waarvan de naam geen kenmerk/omschrijving in het standaardformaat bevat.
 OVERRIDES = {
     "1969 016": {"code": "1969-016", "title": "Oprichten woning (oorspronkelijke bouw)", "year": 1969},
@@ -53,7 +56,7 @@ def files_in(folder):
 
 def main():
     folders = []
-    for d in sorted(p for p in SRC.iterdir() if p.is_dir()):
+    for d in sorted(p for p in SRC.iterdir() if p.is_dir() and p.name not in EXCLUDE):
         info = describe(d.name)
         folders.append({**info, "folder": d.name, "files": files_in(d)})
     folders.sort(key=lambda f: (f["year"] or 9999, f["code"]))

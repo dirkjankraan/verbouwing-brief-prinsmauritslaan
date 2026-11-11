@@ -123,16 +123,38 @@ td.note { color: var(--muted); }
 .doc-view iframe { width: 100%; height: 100%; border: 0; display: block; background: #525659; }
 .doc-view .empty { display: grid; place-items: center; color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
 
+/* Anderen: galerij */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.gallery .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 3 / 2; }
+.gallery .shots .shot { aspect-ratio: auto; }
+.gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.gallery .shot { all: unset; display: block; cursor: zoom-in; aspect-ratio: 3 / 2; overflow: hidden; background: var(--line); }
+.gallery .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.gallery .shot:hover img { transform: scale(1.03); }
+.gallery figcaption { padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.gallery figcaption b { font-family: var(--font-display); font-weight: 650; font-stretch: 95%; font-size: 15px; }
+.gallery figcaption p { color: var(--muted); }
+.gallery figcaption a { font-weight: 600; text-decoration: none; margin-top: 2px; }
+dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
+dialog.lightbox::backdrop { background: rgb(15 18 20 / .88); }
+dialog.lightbox img { display: block; max-width: 100%; max-height: 86vh; border-radius: 4px; }
+dialog.lightbox p { color: #e9ecea; font-size: 14px; padding: 10px 2px 0; display: flex; justify-content: space-between; gap: 16px; }
+dialog.lightbox p a { color: #9fd3d9; font-weight: 600; text-decoration: none; white-space: nowrap; }
+dialog.lightbox .close { position: fixed; top: 14px; right: 16px; font: 500 28px/1 var(--font-body); color: #fff; background: none; border: 0; cursor: pointer; padding: 6px 10px; }
+
 footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
 
 @media (max-width: 900px) {
   header.top { grid-template-columns: minmax(0, 1fr); }
   .variants { grid-template-columns: minmax(0, 1fr); }
   .doc-browser { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc-view { height: 70vh; }
 }
 @media (max-width: 600px) {
   .docs .col-year, .docs td.num.year { display: none; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 
@@ -216,6 +238,57 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     <div class="outside"><b>Niet in deze offerte:</b> de nieuwe keuken. Die wordt door het keukenbedrijf geplaatst. Het aanpassen van het leidingwerk voor de keuken staat wel hierboven.</div>
   </section>
 
+  <section aria-labelledby="h-others">
+    <div class="section-head">
+      <div class="lead">
+        <h2 id="h-others">Hoe anderen de dragende muur hebben opgelost</h2>
+        <p>Woningen van hetzelfde type in de buurt, met foto's uit hun Funda-advertentie. Klik op een foto om hem groter te bekijken.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure>
+        <button type="button" class="shot"><img src="src/Anderen/088-huis-prins-mauritslaan-3.webp" alt="Woonkamer met eethoek, doorgang naar keuken en tuin, Prins Mauritslaan 3" loading="lazy" width="2160" height="1440"></button>
+        <figcaption>
+          <b>Prins Mauritslaan 3</b>
+          <p>Muur grotendeels behouden, met doorgangen naar keuken en tuin. Houten balk in het zicht.</p>
+          <a href="https://www.funda.nl/detail/koop/leusden/huis-prins-mauritslaan-3/44496387/" target="_blank" rel="noopener">Bekijk op Funda ↗</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Anderen/255-prinses-christinalaan-5.webp" alt="Open keuken en eethoek met kolom en lichtstraat, Prinses Christinalaan 5" loading="lazy" width="2160" height="1440"></button>
+        <figcaption>
+          <b>Prinses Christinalaan 5</b>
+          <p>Muur vervangen door een kolom met balk. Lichtstraat boven keuken en eethoek.</p>
+          <a href="https://www.funda.nl/detail/koop/leusden/huis-prinses-christinalaan-5/44416077/" target="_blank" rel="noopener">Bekijk op Funda ↗</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="shots">
+          <button type="button" class="shot"><img src="src/Anderen/807-prinses-irenelaan-36.webp" alt="Woonkamer met trap en open keuken naast een kolom, Prinses Irenelaan 36" loading="lazy" width="2160" height="1440"></button>
+          <button type="button" class="shot"><img src="src/Anderen/914-prinses-irenelaan-36.webp" alt="Keuken met zicht op woonkamer en trap, Prinses Irenelaan 36" loading="lazy" width="2160" height="1440"></button>
+        </div>
+        <figcaption>
+          <b>Prinses Irenelaan 36</b>
+          <p>Kolom naast de keuken met een balk in het plafond die doorloopt richting de trap. Woonkamer en keuken in één ruimte.</p>
+          <a href="https://www.funda.nl/detail/koop/leusden/huis-prinses-irenelaan-36/44429548/" target="_blank" rel="noopener">Bekijk op Funda ↗</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Anderen/981-huis-de-roo-van-alderwereltlaan-1.webp" alt="Keuken en eethoek met witte balk en staander bij de trap, De Roo van Alderwereltlaan 1" loading="lazy" width="2160" height="1440"></button>
+        <figcaption>
+          <b>De Roo van Alderwereltlaan 1</b>
+          <p>Muur weggehaald. Witte balk met staanders rond de trap, keuken en eethoek in één ruimte.</p>
+          <a href="https://www.funda.nl/detail/koop/leusden/huis-de-roo-van-alderwereltlaan-1/44678559/" target="_blank" rel="noopener">Bekijk op Funda ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Foto vergroot">
+      <button type="button" class="close" aria-label="Sluiten">×</button>
+      <img alt="">
+      <p><span></span><a target="_blank" rel="noopener">Bekijk op Funda ↗</a></p>
+    </dialog>
+  </section>
+
   <footer>Maten zijn indicatief.</footer>
 </div>
 
@@ -283,6 +356,25 @@ const DOCS = /*DOCS*/[{"code":"1969-016","title":"Oprichten woning (oorspronkeli
     row.addEventListener("click", toggle);
     body.append(row, detail);
   });
+})();
+
+// Galerij: foto vergroten in een lightbox
+(function () {
+  const box = document.getElementById("lightbox");
+  const img = box.querySelector("img");
+  const [label, link] = box.querySelector("p").children;
+  document.querySelectorAll("#gallery figure").forEach((fig) => {
+    fig.querySelectorAll(".shot").forEach((shot) => shot.addEventListener("click", () => {
+      const src = shot.querySelector("img");
+      img.src = src.src;
+      img.alt = src.alt;
+      label.textContent = fig.querySelector("b").textContent;
+      link.href = fig.querySelector("figcaption a").href;
+      box.showModal();
+    }));
+  });
+  box.querySelector(".close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 })();
 </script>
 
