@@ -1,7 +1,10 @@
-"""Knipt de drie plattegronden (origineel, optie 1, optie 2) uit de Floorplanner-export
+"""Knipt de vier plattegronden (origineel, optie 1, 2 en 3) uit de Floorplanner-export
 en zet ze als JSON in index.html (tussen /*PLANS*/ en /*END*/) en in data/plans.json.
 
-Gebruik:  python3 scripts/extract.py ["pad/naar/export.fml"]
+Gebruik:  python3 scripts/extract.py ["pad/naar/export.fml"] [variant-id ...]
+
+Met variant-ids worden alleen die varianten opnieuw uitgeknipt; de rest blijft zoals in data/plans.json.
+Bijv. `python3 scripts/extract.py "Prins Mauritslaan 8.json (11).fml" optie3`.
 """
 import json
 import re
@@ -11,11 +14,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FML = next(ROOT.glob("*.fml"), None)
 
-# Per variant: x-bereik in de export en verschuiving naar de coördinaten van het origineel.
+# Per variant: x- en y-bereik in de export en verschuiving naar de coördinaten van het origineel.
+# De export bevat meer (kladversies van) plattegronden; alleen deze vier worden gebruikt.
+# Coördinaten horen bij export (11); bij een nieuwe export met verschoven tekeningen deze waarden opnieuw bepalen.
 VARIANTS = [
-    {"id": "origineel", "title": "Huidige situatie", "x": (-900, 500), "dx": 0, "dy": 0},
-    {"id": "optie1", "title": "Optie 1 · Bijkeuken blijft", "x": (880, 2100), "dx": 1775, "dy": 6},
-    {"id": "optie2", "title": "Optie 2 · Bijkeuken naar garage", "x": (2560, 3750), "dx": 3448, "dy": 7},
+    {"id": "origineel", "title": "Huidige situatie", "x": (-1700, 2000), "y": (1800, 4400), "dx": 20, "dy": 2973},
+    {"id": "optie1", "title": "Optie 1 · Bijkeuken blijft", "x": (4700, 6300), "y": (1800, 4400), "dx": 5764, "dy": 2957},
+    {"id": "optie2", "title": "Optie 2 · Bijkeuken naar garage", "x": (2500, 4700), "y": (4400, 7000), "dx": 4081, "dy": 5523},
+    # Bovenste plattegrond in de export
+    {"id": "optie3", "title": "Optie 3 · Kleinere bijkeuken", "x": (5500, 8000), "y": (-1300, 1500), "dx": 7004, "dy": -1},
 ]
 
 # Ruimtes die in de export geen (bruikbare) naam hebben. Sleutel: (variant, naam, afgeronde min-x, min-y)
@@ -23,6 +30,8 @@ RENAME = {
     ("optie1", "Other"): "Hal",
     ("optie2", "Other"): "Hal",
     ("optie2", None): "Woonkeuken",
+    ("optie3", "Other"): "Hal",
+    ("optie3", None): "Woonkeuken",
 }
 
 
@@ -38,17 +47,19 @@ def pt(p, v):
     return {"x": round(p["x"] - v["dx"], 1), "y": round(p["y"] - v["dy"], 1)}
 
 
-def inside(x, v):
-    return v["x"][0] <= x <= v["x"][1]
+def inside(p, v):
+    return v["x"][0] <= p["x"] <= v["x"][1] and v["y"][0] <= p["y"] <= v["y"][1]
 
 
-def build(fml):
+def build(fml, only=None):
     design = fml["floors"][0]["designs"][0]
     out = []
     for v in VARIANTS:
+        if only and v["id"] not in only:
+            continue
         walls = []
         for w in design["walls"]:
-            if not inside(w["a"]["x"], v):
+            if not inside(w["a"], v):
                 continue
             a, b = pt(w["a"], v), pt(w["b"], v)
             walls.append({
@@ -65,13 +76,13 @@ def build(fml):
         areas = []
         for ar in design["areas"]:
             poly = ar["poly"]
-            if not inside(min(p["x"] for p in poly), v):
+            if not inside(min(poly, key=lambda p: p["x"]), v):
                 continue
             name = ar.get("name")
             name = RENAME.get((v["id"], name), name)
             m2 = shoelace(poly)
-            # Optie 2: noordelijk garagedeel wordt de nieuwe bijkeuken
-            if v["id"] == "optie2" and name == "Garage" and max(p["y"] for p in poly) - v["dy"] < -100:
+            # Optie 2 en 3: noordelijk garagedeel wordt de nieuwe bijkeuken
+            if v["id"] in ("optie2", "optie3") and name == "Garage" and max(p["y"] for p in poly) - v["dy"] < -100:
                 name = "Bijkeuken (nieuw)"
             # Origineel: het grote "Column"-vlak naast het toilet is de trap
             if v["id"] == "origineel" and name == "Column" and m2 > 1.5:
@@ -94,16 +105,16 @@ def build(fml):
         surfaces = [
             {"name": s.get("customName") or s.get("name"), "color": s.get("color"),
              "poly": [pt(p, v) for p in s["poly"]]}
-            for s in design["surfaces"] if inside(s["poly"][0]["x"], v)
+            for s in design["surfaces"] if inside(s["poly"][0], v)
         ]
         dims = [
             {"a": pt(d["a"], v), "b": pt(d["b"], v)}
             for d in design["dimensions"]
-            if inside(d["a"]["x"], v) and inside(d["b"]["x"], v)
+            if inside(d["a"], v) and inside(d["b"], v)
         ]
         labels = [
             {**pt(l, v), "text": l["text"]}
-            for l in design["labels"] if inside(l["x"], v) and l["text"].startswith("H =")
+            for l in design["labels"] if inside(l, v) and l["text"].startswith("H =")
         ]
         out.append({"id": v["id"], "title": v["title"], "walls": walls, "areas": areas,
                     "surfaces": surfaces, "dims": dims, "labels": labels})
@@ -113,7 +124,14 @@ def build(fml):
 
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_FML
-    plans = build(json.loads(src.read_text()))
+    only = set(sys.argv[2:])
+    plans = build(json.loads(src.read_text()), only)
+    if only:
+        # Alleen de gekozen varianten vervangen; volgorde volgt VARIANTS
+        new = {p["id"]: p for p in plans}
+        old = {p["id"]: p for p in json.loads((ROOT / "data" / "plans.json").read_text())}
+        old.update(new)
+        plans = [old[v["id"]] for v in VARIANTS if v["id"] in old]
     payload = json.dumps(plans, separators=(",", ":"), ensure_ascii=False)
 
     (ROOT / "data").mkdir(exist_ok=True)
