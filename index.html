@@ -136,6 +136,12 @@ td.note { color: var(--muted); }
 .gallery figcaption b { font-family: var(--font-display); font-weight: 650; font-stretch: 95%; font-size: 15px; }
 .gallery figcaption p { color: var(--muted); }
 .gallery figcaption a { font-weight: 600; text-decoration: none; margin-top: 2px; }
+/* Nieuwe keuken: zelfde galerij, tekeningen zonder uitsnede */
+.gallery-title { margin: 28px 0 12px; }
+.section-head + .gallery-title { margin-top: 0; }
+.gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery.kitchen .shot { aspect-ratio: 1024 / 713; background: #fff; }
+.gallery.kitchen figcaption { border-top: 1px solid var(--line); padding: 12px 16px; }
 dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1600px); max-height: 94vh; }
 dialog.lightbox::backdrop { background: rgb(15 18 20 / .88); }
 dialog.lightbox img { display: block; max-width: 100%; max-height: 86vh; border-radius: 4px; }
@@ -149,12 +155,12 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
   header.top { grid-template-columns: minmax(0, 1fr); }
   .variants { grid-template-columns: minmax(0, 1fr); }
   .doc-browser { grid-template-columns: minmax(0, 1fr); }
-  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery, .gallery.two { grid-template-columns: minmax(0, 1fr); }
   .doc-view { height: 70vh; }
 }
 @media (max-width: 600px) {
   .docs .col-year, .docs td.num.year { display: none; }
-  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery, .gallery.two { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 
@@ -215,6 +221,107 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
         <div class="status" id="viewer-status">3D-model laden…</div>
         <div class="hint">Slepen om te draaien · scrollen of knijpen om te zoomen · rechts slepen om te verschuiven</div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kitchen">
+    <div class="section-head">
+      <div class="lead">
+        <h2 id="h-kitchen">Nieuwe keuken</h2>
+        <p>Ontwerp en tekeningen van het keukenbedrijf, met maten in millimeters. Klik op een afbeelding om hem groter te bekijken.</p>
+      </div>
+    </div>
+    <h3 class="gallery-title">Impressie</h3>
+    <div class="gallery kitchen two">
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/impressie-overzicht.jpg" alt="Eiland met kookplaat rond de kolom, met de keukenwand erachter" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Overzicht</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/impressie-eiland-voor.jpg" alt="Eiland met zitgedeelte en kolom, gezien vanuit de woonkamer" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde woonkamer</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/impressie-keukenwand.jpg" alt="Keukenwand met hoge kasten, spoelbak, wandplank en twee ovens" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Keukenwand</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/impressie-eiland-achter.jpg" alt="Eiland met houten lades, gezien vanaf de keukenwand" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde keuken</b></figcaption>
+      </figure>
+    </div>
+    <h3 class="gallery-title">Aansluitingen en positie kolom</h3>
+    <div class="gallery kitchen two">
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aansluitingen-keukenwand.jpg" alt="Aanzicht keukenwand met posities van stopcontacten, water en afvoer" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Aansluitingen keukenwand</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aansluitingen-eiland-plattegrond.jpg" alt="Plattegrond met de positie van de Perilex-aansluiting in het eiland" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Aansluiting kookplaat in het eiland</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aansluitingen-kolom.jpg" alt="Aanzicht eiland met de positie van het dubbele stopcontact op de kolom" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Stopcontact op de kolom</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/ruimte-en-kolom.jpg" alt="Plattegrond van de ruimte met de maten van de muren en de positie van de kolom" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Maten ruimte en positie kolom</b></figcaption>
+      </figure>
+    </div>
+    <h3 class="gallery-title">Maten</h3>
+    <div class="gallery kitchen">
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/plattegrond.jpg" alt="Plattegrond met maten van keukenwand en eiland" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Plattegrond keuken</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aanzicht-muur-b.jpg" alt="Aanzicht van de keukenwand met maten" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Aanzicht muur B (keukenwand)</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aanzicht-muur-a.jpg" alt="Zijaanzicht met de twee ramen, het eiland en de keukenwand" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Aanzicht muur A</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aanzicht-muur-c.jpg" alt="Aanzicht van de achterpui met een raam en een dubbele pui" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Aanzicht muur C (achterpui)</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aanzicht-eiland-keukenzijde.jpg" alt="Aanzicht van het eiland aan de keukenzijde met maten" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde keuken</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/aanzicht-eiland-woonkamerzijde.jpg" alt="Aanzicht van het eiland aan de woonkamerzijde met maten" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde woonkamer</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/werkbladen.jpg" alt="Beide werkbladen met opmerkingen over spoelbak, kookplaat en kolomsparing" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Werkbladen</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/werkblad-keukenwand.jpg" alt="Werkblad van de keukenwand met maten van spoelbak en kraan" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Werkblad keukenwand</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/werkblad-eiland.jpg" alt="Werkblad van het eiland met maten van kookplaat en kolomsparing" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Werkblad eiland</b></figcaption>
+      </figure>
+    </div>
+    <h3 class="gallery-title">Lijntekeningen</h3>
+    <div class="gallery kitchen">
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/lijntekening-eiland-voor.jpg" alt="Lijntekening van het eiland met kolom vanuit de woonkamer" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde woonkamer</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/lijntekening-eiland-achter.jpg" alt="Lijntekening van het eiland vanaf de keukenwand" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Eiland, zijde keuken</b></figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="shot"><img src="src/Keuken/lijntekening-keukenwand.jpg" alt="Lijntekening van de keukenwand" loading="lazy" width="1024" height="713"></button>
+        <figcaption><b>Keukenwand</b></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -355,13 +462,15 @@ const DOCS = /*DOCS*/[{"code":"1969-016","title":"Oprichten woning (oorspronkeli
   const box = document.getElementById("lightbox");
   const img = box.querySelector("img");
   const [label, link] = box.querySelector("p").children;
-  document.querySelectorAll("#gallery figure").forEach((fig) => {
+  document.querySelectorAll(".gallery figure").forEach((fig) => {
     fig.querySelectorAll(".shot").forEach((shot) => shot.addEventListener("click", () => {
       const src = shot.querySelector("img");
       img.src = src.src;
       img.alt = src.alt;
       label.textContent = fig.querySelector("b").textContent;
-      link.href = fig.querySelector("figcaption a").href;
+      const source = fig.querySelector("figcaption a");
+      link.hidden = !source;
+      if (source) link.href = source.href;
       box.showModal();
     }));
   });

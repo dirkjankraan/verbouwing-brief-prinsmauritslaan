@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 INDEX = ROOT / "index.html"
 
-# Mappen in src/ die geen bouwdossier zijn (Anderen = foto's voor de galerij onderaan de pagina).
-EXCLUDE = {"Anderen"}
+# Mappen in src/ die geen bouwdossier zijn (foto's van anderen en tekeningen van de nieuwe keuken).
+EXCLUDE = {"Anderen", "Keuken"}
 
 # Mappen waarvan de naam geen kenmerk/omschrijving in het standaardformaat bevat.
 OVERRIDES = {
