@@ -1,10 +1,10 @@
-"""Knipt de vier plattegronden (origineel, optie 1, 2 en 3) uit de Floorplanner-export
+"""Knipt de twee plattegronden (huidige en nieuwe situatie) uit de Floorplanner-export
 en zet ze als JSON in index.html (tussen /*PLANS*/ en /*END*/) en in data/plans.json.
 
 Gebruik:  python3 scripts/extract.py ["pad/naar/export.fml"] [variant-id ...]
 
 Met variant-ids worden alleen die varianten opnieuw uitgeknipt; de rest blijft zoals in data/plans.json.
-Bijv. `python3 scripts/extract.py "Prins Mauritslaan 8.json (11).fml" optie3`.
+Bijv. `python3 scripts/extract.py "Prins Mauritslaan 8.json (11).fml" nieuw`.
 """
 import json
 import re
@@ -15,23 +15,18 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_FML = next(ROOT.glob("*.fml"), None)
 
 # Per variant: x- en y-bereik in de export en verschuiving naar de coördinaten van het origineel.
-# De export bevat meer (kladversies van) plattegronden; alleen deze vier worden gebruikt.
+# De export bevat meer (kladversies van) plattegronden; alleen deze twee worden gebruikt.
 # Coördinaten horen bij export (11); bij een nieuwe export met verschoven tekeningen deze waarden opnieuw bepalen.
 VARIANTS = [
     {"id": "origineel", "title": "Huidige situatie", "x": (-1700, 2000), "y": (1800, 4400), "dx": 20, "dy": 2973},
-    {"id": "optie1", "title": "Optie 1 · Bijkeuken blijft", "x": (4700, 6300), "y": (1800, 4400), "dx": 5764, "dy": 2957},
-    {"id": "optie2", "title": "Optie 2 · Bijkeuken naar garage", "x": (2500, 4700), "y": (4400, 7000), "dx": 4081, "dy": 5523},
     # Bovenste plattegrond in de export
-    {"id": "optie3", "title": "Optie 3 · Kleinere bijkeuken", "x": (5500, 8000), "y": (-1300, 1500), "dx": 7004, "dy": -1},
+    {"id": "nieuw", "title": "Nieuwe situatie", "x": (5500, 8000), "y": (-1300, 1500), "dx": 7004, "dy": -1},
 ]
 
 # Ruimtes die in de export geen (bruikbare) naam hebben. Sleutel: (variant, naam, afgeronde min-x, min-y)
 RENAME = {
-    ("optie1", "Other"): "Hal",
-    ("optie2", "Other"): "Hal",
-    ("optie2", None): "Woonkeuken",
-    ("optie3", "Other"): "Hal",
-    ("optie3", None): "Woonkeuken",
+    ("nieuw", "Other"): "Hal",
+    ("nieuw", None): "Woonkeuken",
 }
 
 
@@ -81,15 +76,12 @@ def build(fml, only=None):
             name = ar.get("name")
             name = RENAME.get((v["id"], name), name)
             m2 = shoelace(poly)
-            # Optie 2 en 3: noordelijk garagedeel wordt de nieuwe bijkeuken
-            if v["id"] in ("optie2", "optie3") and name == "Garage" and max(p["y"] for p in poly) - v["dy"] < -100:
+            # Nieuwe situatie: noordelijk garagedeel wordt de nieuwe bijkeuken
+            if v["id"] == "nieuw" and name == "Garage" and max(p["y"] for p in poly) - v["dy"] < -100:
                 name = "Bijkeuken (nieuw)"
             # Origineel: het grote "Column"-vlak naast het toilet is de trap
             if v["id"] == "origineel" and name == "Column" and m2 > 1.5:
                 name = "Trap"
-            # Optie 1: smalle strook tussen bijkeuken en woonkamer is de oude kast
-            if v["id"] == "optie1" and name == "Woonkamer" and m2 < 2:
-                name = "Kast"
             area = {
                 "name": name,
                 "color": ar.get("color", "#eeeeee"),
